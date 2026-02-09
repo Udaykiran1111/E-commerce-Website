@@ -1,0 +1,68 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart - ElectroShop{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="cart-container">
+        <h1 style="margin-bottom: 2rem;">Shopping Cart</h1>
+
+        {% if cart_items %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-item-image">
+                    </td>
+                    <td>{{ item.product.name }}</td>
+                    <td>${{ item.product.price }}</td>
+                    <td>
+                        <div class="cart-quantity">
+                            <form method="post" action="{% url 'update_cart' item.id %}" id="cart-form-{{ item.id }}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="button" onclick="updateCartQuantity({{ item.id }}, 'decrease')" class="btn btn-small">-</button>
+                                <span style="padding: 0 1rem;">{{ item.quantity }}</span>
+                                <button type="button" onclick="updateCartQuantity({{ item.id }}, 'increase')" class="btn btn-small">+</button>
+                            </form>
+                        </div>
+                    </td>
+                    <td>${{ item.get_total }}</td>
+                    <td>
+                        <form method="post" action="{% url 'update_cart' item.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="remove">
+                            <button type="submit" class="btn btn-danger btn-small" onclick="return confirm('Remove this item?')">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="cart-total">
+            <p>Total: ${{ total }}</p>
+        </div>
+
+        <div style="text-align: right; margin-top: 2rem;">
+            <a href="{% url 'products' %}" class="btn" style="margin-right: 1rem;">Continue Shopping</a>
+            <a href="{% url 'checkout' %}" class="btn btn-success">Proceed to Checkout</a>
+        </div>
+
+        {% else %}
+        <p style="text-align: center; padding: 3rem 0;">Your cart is empty. <a href="{% url 'products' %}">Start shopping</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

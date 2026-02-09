@@ -1,0 +1,91 @@
+{% extends 'shop/admin/base.html' %}
+
+{% block admin_content %}
+<div class="admin-header">
+    <h1>Add New Product</h1>
+</div>
+
+<div style="max-width: 800px; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="id_name">Product Name *</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <p style="color: red; font-size: 0.9rem;">{{ form.name.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="id_category">Category *</label>
+            {{ form.category }}
+            {% if form.category.errors %}
+                <p style="color: red; font-size: 0.9rem;">{{ form.category.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="id_price">Price ($) *</label>
+            {{ form.price }}
+            {% if form.price.errors %}
+                <p style="color: red; font-size: 0.9rem;">{{ form.price.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="id_stock">Stock Quantity *</label>
+            {{ form.stock }}
+            {% if form.stock.errors %}
+                <p style="color: red; font-size: 0.9rem;">{{ form.stock.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="id_description">Description *</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+                <p style="color: red; font-size: 0.9rem;">{{ form.description.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="id_image">Product Image *</label>
+            {{ form.image }}
+            {% if form.image.errors %}
+                <p style="color: red; font-size: 0.9rem;">{{ form.image.errors.0 }}</p>
+            {% endif %}
+            <img id="image-preview" style="display: none; max-width: 300px; margin-top: 1rem; border-radius: 5px;">
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-success">Add Product</button>
+            <a href="{% url 'admin_products' %}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+</style>
+
+<script>
+document.getElementById('id_image').addEventListener('change', function(e) {
+    previewImage(this);
+});
+</script>
+{% endblock %}

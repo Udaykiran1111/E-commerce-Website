@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard - ElectroShop{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <h2>Admin Panel</h2>
+            <ul class="admin-menu">
+                <li><a href="{% url 'admin_dashboard' %}" {% if request.resolver_match.url_name == 'admin_dashboard' %}class="active"{% endif %}>📊 Dashboard</a></li>
+                <li><a href="{% url 'admin_products' %}" {% if 'products' in request.path %}class="active"{% endif %}>📦 Manage Products</a></li>
+                <li><a href="{% url 'admin_categories' %}" {% if 'categories' in request.path %}class="active"{% endif %}>📁 Categories</a></li>
+                <li><a href="{% url 'admin_orders' %}" {% if 'orders' in request.path %}class="active"{% endif %}>🛒 Orders</a></li>
+                <li><a href="{% url 'home' %}">🏠 Back to Site</a></li>
+                <li><a href="{% url 'logout' %}">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block admin_content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

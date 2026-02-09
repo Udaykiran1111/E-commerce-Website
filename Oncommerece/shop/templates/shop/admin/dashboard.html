@@ -1,0 +1,73 @@
+{% extends 'shop/admin/base.html' %}
+
+{% block admin_content %}
+<div class="admin-header">
+    <h1>Dashboard</h1>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <div class="stat-number">{{ total_products }}</div>
+        <div class="stat-label">Total Products</div>
+    </div>
+    <div class="stat-card orange">
+        <div class="stat-number">{{ total_orders }}</div>
+        <div class="stat-label">Total Orders</div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-number">{{ pending_orders }}</div>
+        <div class="stat-label">Pending Orders</div>
+    </div>
+    <div class="stat-card purple">
+        <div class="stat-number">${{ total_sales|floatformat:2 }}</div>
+        <div class="stat-label">Total Sales</div>
+    </div>
+</div>
+
+<!-- Recent Orders -->
+<div style="margin-top: 3rem;">
+    <h2 style="margin-bottom: 1rem;">Recent Orders</h2>
+    <div class="admin-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.user.username }}</td>
+                    <td>{{ order.created_at|date:"M d, Y" }}</td>
+                    <td>${{ order.total_amount }}</td>
+                    <td>
+                        <span style="padding: 0.3rem 0.8rem; border-radius: 20px; background: 
+                        {% if order.status == 'delivered' %}#2ecc71
+                        {% elif order.status == 'shipped' %}#3498db
+                        {% elif order.status == 'processing' %}#f39c12
+                        {% elif order.status == 'cancelled' %}#e74c3c
+                        {% else %}#95a5a6{% endif %}; color: white; font-size: 0.85rem;">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{% url 'admin_order_detail' order.id %}" class="btn btn-small btn-primary">View</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center;">No orders yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

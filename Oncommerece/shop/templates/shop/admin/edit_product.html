@@ -1,0 +1,77 @@
+{% extends 'shop/admin/base.html' %}
+
+{% block admin_content %}
+<div class="admin-header">
+    <h1>Edit Product</h1>
+</div>
+
+<div style="max-width: 800px; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="id_name">Product Name *</label>
+            {{ form.name }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_category">Category *</label>
+            {{ form.category }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_price">Price ($) *</label>
+            {{ form.price }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_stock">Stock Quantity *</label>
+            {{ form.stock }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_description">Description *</label>
+            {{ form.description }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_image">Product Image</label>
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 200px; display: block; margin-bottom: 1rem; border-radius: 5px;">
+                <p style="font-size: 0.9rem; color: #666;">Current image. Upload a new one to replace it.</p>
+            {% endif %}
+            {{ form.image }}
+            <img id="image-preview" style="display: none; max-width: 300px; margin-top: 1rem; border-radius: 5px;">
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-success">Update Product</button>
+            <a href="{% url 'admin_products' %}" class="btn">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+</style>
+
+<script>
+document.getElementById('id_image').addEventListener('change', function(e) {
+    previewImage(this);
+});
+</script>
+{% endblock %}

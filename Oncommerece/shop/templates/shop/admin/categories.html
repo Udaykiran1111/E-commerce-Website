@@ -1,0 +1,76 @@
+{% extends 'shop/admin/base.html' %}
+
+{% block admin_content %}
+<div class="admin-header">
+    <h1>Manage Categories</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+    <!-- Add Category Form -->
+    <div style="background: white; padding: 2rem; border-radius: 10px; height: fit-content; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+        <h2 style="margin-bottom: 1.5rem;">Add Category</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_name">Category Name *</label>
+                {{ form.name }}
+            </div>
+            <div class="form-group">
+                <label for="id_description">Description</label>
+                {{ form.description }}
+            </div>
+            <button type="submit" class="btn btn-success" style="width: 100%;">Add Category</button>
+        </form>
+    </div>
+
+    <!-- Categories List -->
+    <div class="admin-table">
+        <h2 style="margin-bottom: 1rem;">Existing Categories</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Products</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category.name }}</td>
+                    <td>{{ category.description|truncatewords:10 }}</td>
+                    <td>{{ category.products.count }}</td>
+                    <td>
+                        <form method="post" action="{% url 'admin_delete_category' category.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-small btn-danger" onclick="return confirmDelete('Delete this category? All products in this category will also be deleted.')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align: center;">No categories yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .form-group input[type="text"],
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    
+    .form-group textarea {
+        min-height: 80px;
+        resize: vertical;
+    }
+</style>
+{% endblock %}

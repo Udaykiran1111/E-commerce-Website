@@ -1,0 +1,57 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - ElectroShop{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="product-detail">
+        <div class="product-detail-grid">
+            <div>
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail-image">
+            </div>
+            <div class="product-detail-info">
+                <h1>{{ product.name }}</h1>
+                <p><strong>Category:</strong> {{ product.category.name }}</p>
+                <div class="product-detail-price">${{ product.price }}</div>
+                
+                <div class="product-detail-description">
+                    <h3>Description</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+
+                <p><strong>Stock:</strong> {% if product.stock > 0 %}In Stock ({{ product.stock }} available){% else %}Out of Stock{% endif %}</p>
+
+                {% if user.is_authenticated %}
+                    {% if product.stock > 0 %}
+                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success" style="margin-top: 1rem;">Add to Cart</a>
+                    {% else %}
+                        <button class="btn" style="background: #95a5a6; margin-top: 1rem;" disabled>Out of Stock</button>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary" style="margin-top: 1rem;">Login to Purchase</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related_products %}
+    <div style="margin: 3rem 0;">
+        <h2 class="section-title">Related Products</h2>
+        <div class="products-grid">
+            {% for product in related_products %}
+            <div class="product-card">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-price">${{ product.price }}</p>
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
